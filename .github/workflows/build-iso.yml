@@ -27,7 +27,7 @@ jobs:
             -w /work \
             alpine:3.22 sh -euxc '
               apk add --no-cache alpine-sdk abuild apk-tools alpine-conf
-              apk add --no-cache bash coreutils git squashfs-tools xorriso syslinux
+              apk add --no-cache bash coreutils git squashfs-tools xorriso syslinux grub
               abuild-keygen -a -n
               install -m 0644 /root/.abuild/*.rsa.pub /etc/apk/keys/
               export PACKAGER_PRIVKEY="$(find /root/.abuild -maxdepth 1 -name '*.rsa' -type f | head -n 1)"
