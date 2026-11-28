@@ -7,6 +7,8 @@ profile_ordekos() {
     image_ext="iso"
     output_format="iso"
     modloop_sign="no"
+    apkovl="genapkovl-ordekos.sh"
+    hostname="ordekos"
     arch="x86_64"
     kernel_flavors="lts"
     apks="$apks
