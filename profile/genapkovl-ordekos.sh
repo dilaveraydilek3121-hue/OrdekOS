@@ -1,11 +1,15 @@
 #!/bin/sh
 set -eu
 
-mkdir -p "$ROOT/etc" "$ROOT/usr/share/backgrounds/OrdekOS" \
+mkdir -p "$ROOT/etc/apk/keys" "$ROOT/usr/share/backgrounds/OrdekOS" \
   "$ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
   "$ROOT/etc/runlevels/default"
 
 echo "OrdekOS" > "$ROOT/etc/hostname"
+
+if [ -f "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" ]; then
+  cp "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" "$ROOT/etc/apk/keys/"
+fi
 
 if [ -f "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" ]; then
   cp "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" \
