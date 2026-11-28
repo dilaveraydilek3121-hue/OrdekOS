@@ -6,6 +6,7 @@ profile_ordekos() {
     image_name="OrdekOS-Linux"
     image_ext="iso"
     output_format="iso"
+    modloop_sign="no"
     arch="x86_64"
     kernel_flavors="lts"
     apks="$apks
