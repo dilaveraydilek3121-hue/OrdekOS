@@ -13,9 +13,9 @@ profile_ordekos() {
     kernel_flavors="lts"
     apks="$apks
         xfce4 xfce4-terminal thunar thunar-volman
-        lightdm lightdm-gtk-greeter
+        lightdm lightdm-gtk-greeter accountsservice
         xorg-server xf86-input-libinput xf86-video-vesa
-        dbus elogind polkit
+        dbus dbus-x11 elogind polkit
         networkmanager networkmanager-wifi
         firefox-esr mousepad ristretto
         pavucontrol alsa-utils
