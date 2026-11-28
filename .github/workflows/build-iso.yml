@@ -28,6 +28,7 @@ jobs:
             alpine:3.22 sh -euxc '
               apk add --no-cache alpine-sdk abuild apk-tools alpine-conf
               apk add --no-cache bash coreutils git squashfs-tools xorriso syslinux
+              abuild-keygen -a -i -n
               git clone --depth 1 https://github.com/alpinelinux/aports.git /tmp/aports
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
