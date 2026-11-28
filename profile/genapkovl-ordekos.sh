@@ -15,9 +15,15 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/var/log/lightdm"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
-# LightDM runs as uid 101/gid 102 on Alpine; pre-create writable state dirs.
+# LightDM runs as uid 101/gid 102 on Alpine; pre-create its writable state.
 chown -R 101:102 "$tmp/var/lib/lightdm" "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
-chmod 0750 "$tmp/var/lib/lightdm" "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
+chmod 0700 "$tmp/var/lib/lightdm"
+chmod 0750 "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
+# Pre-create the greeter authority file so LightDM never has to create it in a
+# directory whose ownership may be altered during the diskless overlay setup.
+: > "$tmp/var/lib/lightdm/.Xauthority"
+chown 101:102 "$tmp/var/lib/lightdm/.Xauthority"
+chmod 0600 "$tmp/var/lib/lightdm/.Xauthority"
 # Give the diskless live root enough room for the XFCE desktop.
 cat > "$tmp/etc/fstab" <<'EOF'
 tmpfs / tmpfs rw,nosuid,nodev,mode=0755,size=2G 0 0
