@@ -112,7 +112,6 @@ icon-theme-name=Papirus-Dark
 background=/usr/share/backgrounds/OrdekOS/OrdekOS.svg
 EOF
 
-tar -czf "$HOSTNAME.apkovl.tar.gz" -C "$tmp" .
 
 cat > "$tmp/etc/lightdm/lightdm.conf" <<'EOF'
 [LightDM]
@@ -123,3 +122,5 @@ greeter-session=lightdm-gtk-greeter
 user-session=xfce
 greeter-user=lightdm
 EOF
+
+tar -czf "$HOSTNAME.apkovl.tar.gz" -C "$tmp" .
