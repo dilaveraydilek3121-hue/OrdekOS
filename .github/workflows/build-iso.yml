@@ -47,10 +47,15 @@ jobs:
                 --profile ordekos
             '
 
+      - name: Verify ISO and create checksum
+        run: |
+          test -s out/OrdekOS-Linux-v3.22-x86_64.iso
+          sha256sum out/*.iso > out/SHA256SUMS.txt
+
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OrdekOS-Linux-0.1-x86_64-ISO
+          name: OrdekOS-Linux-0.1.1-x86_64-ISO
           path: out/*.iso
           if-no-files-found: error
           retention-days: 7
