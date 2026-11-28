@@ -30,6 +30,7 @@ thunar
 thunar-volman
 lightdm
 lightdm-gtk-greeter
+accountsservice
 xorg-server
 xf86-input-libinput
 xf86-video-vesa
