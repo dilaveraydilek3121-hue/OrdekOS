@@ -112,15 +112,15 @@ icon-theme-name=Papirus-Dark
 background=/usr/share/backgrounds/OrdekOS/OrdekOS.svg
 EOF
 
-
+# greeter-user is a global LightDM option; session and greeter selection are seat options.
 cat > "$tmp/etc/lightdm/lightdm.conf" <<'EOF'
 [LightDM]
 logind-check-graphical=false
+greeter-user=lightdm
 
 [Seat:*]
 greeter-session=lightdm-gtk-greeter
 user-session=xfce
-greeter-user=lightdm
 EOF
 
 tar -czf "$HOSTNAME.apkovl.tar.gz" -C "$tmp" .
