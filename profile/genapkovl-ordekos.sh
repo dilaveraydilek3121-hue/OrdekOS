@@ -13,6 +13,31 @@ mkdir -p "$tmp/etc/apk/keys" \
 echo "$HOSTNAME" > "$tmp/etc/hostname"
 cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
+xfce4
+xfce4-terminal
+thunar
+thunar-volman
+lightdm
+lightdm-gtk-greeter
+xorg-server
+xf86-input-libinput
+xf86-video-vesa
+dbus
+elogind
+polkit
+networkmanager
+networkmanager-wifi
+firefox-esr
+mousepad
+ristretto
+pavucontrol
+alsa-utils
+adwaita-icon-theme
+papirus-icon-theme
+font-noto
+font-noto-emoji
+doas
+sudo
 EOF
 
 if [ -f "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" ]; then
@@ -60,9 +85,13 @@ for svc in devfs dmesg mdev hwdrivers modloop; do
   mkdir -p "$tmp/etc/runlevels/sysinit"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/sysinit/$svc"
 done
-for svc in hwclock modules sysctl hostname bootmisc syslog dbus NetworkManager lightdm; do
+for svc in hwclock modules sysctl hostname bootmisc syslog; do
   mkdir -p "$tmp/etc/runlevels/boot"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/boot/$svc"
+done
+for svc in dbus NetworkManager lightdm; do
+  mkdir -p "$tmp/etc/runlevels/default"
+  ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
 
 cat > "$tmp/etc/lightdm/lightdm-gtk-greeter.conf" <<'EOF'
