@@ -11,6 +11,10 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/etc/lightdm"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
+# Give the diskless live root enough room for the XFCE desktop.
+cat > "$tmp/etc/fstab" <<'EOF'
+tmpfs / tmpfs rw,nosuid,nodev,mode=0755,size=2G 0 0
+EOF
 cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
 xfce4
