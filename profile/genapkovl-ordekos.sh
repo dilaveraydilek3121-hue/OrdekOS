@@ -8,9 +8,16 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/usr/share/backgrounds/OrdekOS" \
   "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
   "$tmp/etc/runlevels/default" \
-  "$tmp/etc/lightdm"
+  "$tmp/etc/lightdm" \
+  "$tmp/var/lib/lightdm" \
+  "$tmp/var/lib/lightdm-data" \
+  "$tmp/var/cache/lightdm" \
+  "$tmp/var/log/lightdm"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
+# LightDM runs as uid 101/gid 102 on Alpine; pre-create writable state dirs.
+chown -R 101:102 "$tmp/var/lib/lightdm" "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
+chmod 0750 "$tmp/var/lib/lightdm" "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
 # Give the diskless live root enough room for the XFCE desktop.
 cat > "$tmp/etc/fstab" <<'EOF'
 tmpfs / tmpfs rw,nosuid,nodev,mode=0755,size=2G 0 0
@@ -93,7 +100,7 @@ for svc in hwclock modules sysctl hostname bootmisc syslog; do
   mkdir -p "$tmp/etc/runlevels/boot"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/boot/$svc"
 done
-for svc in dbus NetworkManager lightdm; do
+for svc in dbus elogind NetworkManager lightdm; do
   mkdir -p "$tmp/etc/runlevels/default"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
@@ -106,3 +113,13 @@ background=/usr/share/backgrounds/OrdekOS/OrdekOS.svg
 EOF
 
 tar -czf "$HOSTNAME.apkovl.tar.gz" -C "$tmp" .
+
+cat > "$tmp/etc/lightdm/lightdm.conf" <<'EOF'
+[LightDM]
+logind-check-graphical=false
+
+[Seat:*]
+greeter-session=lightdm-gtk-greeter
+user-session=xfce
+greeter-user=lightdm
+EOF
