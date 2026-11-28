@@ -1,28 +1,36 @@
-#!/bin/sh
-set -eu
+#!/bin/sh -e
 
-mkdir -p "$ROOT/etc/apk/keys" "$ROOT/usr/share/backgrounds/OrdekOS" \
-  "$ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
-  "$ROOT/etc/runlevels/default"
+HOSTNAME="${1:-ordekos}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
 
-echo "OrdekOS" > "$ROOT/etc/hostname"
+mkdir -p "$tmp/etc/apk/keys" \
+  "$tmp/usr/share/backgrounds/OrdekOS" \
+  "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
+  "$tmp/etc/runlevels/default" \
+  "$tmp/etc/lightdm"
+
+echo "$HOSTNAME" > "$tmp/etc/hostname"
+cat > "$tmp/etc/apk/world" <<'EOF'
+alpine-base
+EOF
 
 if [ -f "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" ]; then
-  cp "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" "$ROOT/etc/apk/keys/"
+  cp "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" "$tmp/etc/apk/keys/"
 fi
 
 if [ -f "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" ]; then
   cp "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" \
-    "$ROOT/usr/share/backgrounds/OrdekOS/OrdekOS.svg"
+    "$tmp/usr/share/backgrounds/OrdekOS/OrdekOS.svg"
 fi
 
-cat > "$ROOT/etc/skel/.gtkrc-2.0" <<'EOF'
+cat > "$tmp/etc/skel/.gtkrc-2.0" <<'EOF'
 gtk-theme-name="Adwaita-dark"
 gtk-icon-theme-name="Papirus-Dark"
 gtk-font-name="Noto Sans 10"
 EOF
 
-cat > "$ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml" <<'EOF'
+cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <channel name="xsettings" version="1.0">
   <property name="Net" type="empty">
@@ -32,7 +40,7 @@ cat > "$ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml" <<
 </channel>
 EOF
 
-cat > "$ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" <<'EOF'
+cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
 <channel name="xfce4-desktop" version="1.0">
   <property name="backdrop" type="empty">
@@ -48,13 +56,20 @@ cat > "$ROOT/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
 </channel>
 EOF
 
-ln -sf /etc/init.d/dbus "$ROOT/etc/runlevels/default/dbus" || true
-ln -sf /etc/init.d/lightdm "$ROOT/etc/runlevels/default/lightdm" || true
-ln -sf /etc/init.d/NetworkManager "$ROOT/etc/runlevels/default/NetworkManager" || true
+for svc in devfs dmesg mdev hwdrivers modloop; do
+  mkdir -p "$tmp/etc/runlevels/sysinit"
+  ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/sysinit/$svc"
+done
+for svc in hwclock modules sysctl hostname bootmisc syslog dbus NetworkManager lightdm; do
+  mkdir -p "$tmp/etc/runlevels/boot"
+  ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/boot/$svc"
+done
 
-cat > "$ROOT/etc/lightdm/lightdm-gtk-greeter.conf" <<'EOF'
+cat > "$tmp/etc/lightdm/lightdm-gtk-greeter.conf" <<'EOF'
 [greeter]
 theme-name=Adwaita-dark
 icon-theme-name=Papirus-Dark
 background=/usr/share/backgrounds/OrdekOS/OrdekOS.svg
 EOF
+
+tar -czf "$HOSTNAME.apkovl.tar.gz" -C "$tmp" .
