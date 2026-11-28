@@ -1,0 +1,50 @@
+name: Build OrdekOS Linux ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - "assets/**"
+      - ".github/workflows/build-iso.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build Alpine-based live ISO
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/out"
+          docker run --privileged --rm \
+            -v "${GITHUB_WORKSPACE}:/work" \
+            -w /work \
+            alpine:3.22 sh -euxc '
+              apk add --no-cache alpine-sdk abuild apk-tools alpine-conf
+              apk add --no-cache bash coreutils git squashfs-tools xorriso syslinux
+              git clone --depth 1 https://gitlab.alpinelinux.org/alpine/aports.git /tmp/aports
+              install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
+              install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
+              export PROFILE_DIR=/work
+              /tmp/aports/scripts/mkimage.sh \
+                --tag v3.22 \
+                --outdir /work/out \
+                --arch x86_64 \
+                --repository https://dl-cdn.alpinelinux.org/alpine/v3.22/main \
+                --repository https://dl-cdn.alpinelinux.org/alpine/v3.22/community \
+                --profile ordekos
+            '
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OrdekOS-Linux-0.1-x86_64-ISO
+          path: out/*.iso
+          if-no-files-found: error
+          retention-days: 7
