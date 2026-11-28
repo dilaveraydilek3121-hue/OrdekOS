@@ -31,6 +31,7 @@ jobs:
               abuild-keygen -a -n
               install -m 0644 /root/.abuild/*.rsa.pub /etc/apk/keys/
               export PACKAGER_PRIVKEY="$(find /root/.abuild -maxdepth 1 -name '*.rsa' -type f | head -n 1)"
+              cp /root/.abuild/*.rsa.pub /work/profile/ordekos-signing.rsa.pub
               git clone --depth 1 https://github.com/alpinelinux/aports.git /tmp/aports
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
