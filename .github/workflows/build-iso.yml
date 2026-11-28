@@ -35,6 +35,7 @@ jobs:
               git clone --depth 1 https://github.com/alpinelinux/aports.git /tmp/aports
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
+              install -m 0755 /work/profile/genapkovl-ordekos.sh /work/genapkovl-ordekos.sh
               export PROFILE_DIR=/work
               /tmp/aports/scripts/mkimage.sh \
                 --tag v3.22 \
