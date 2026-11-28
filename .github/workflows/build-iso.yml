@@ -40,6 +40,7 @@ jobs:
                 --tag v3.22 \
                 --outdir /work/out \
                 --arch x86_64 \
+                --hostkeys \
                 --repository https://dl-cdn.alpinelinux.org/alpine/v3.22/main \
                 --repository https://dl-cdn.alpinelinux.org/alpine/v3.22/community \
                 --profile ordekos
