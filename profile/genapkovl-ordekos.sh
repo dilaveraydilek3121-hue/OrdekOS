@@ -12,18 +12,9 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/var/lib/lightdm" \
   "$tmp/var/lib/lightdm-data" \
   "$tmp/var/cache/lightdm" \
-  "$tmp/var/log/lightdm"
+  "$tmp/root"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
-# LightDM runs as uid 101/gid 102 on Alpine; pre-create its writable state.
-chown -R 101:102 "$tmp/var/lib/lightdm" "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
-chmod 0700 "$tmp/var/lib/lightdm"
-chmod 0750 "$tmp/var/lib/lightdm-data" "$tmp/var/cache/lightdm" "$tmp/var/log/lightdm"
-# Pre-create the greeter authority file so LightDM never has to create it in a
-# directory whose ownership may be altered during the diskless overlay setup.
-: > "$tmp/var/lib/lightdm/.Xauthority"
-chown 101:102 "$tmp/var/lib/lightdm/.Xauthority"
-chmod 0600 "$tmp/var/lib/lightdm/.Xauthority"
 # Give the diskless live root enough room for the XFCE desktop.
 cat > "$tmp/etc/fstab" <<'EOF'
 tmpfs / tmpfs rw,nosuid,nodev,mode=0755,size=2G 0 0
@@ -34,9 +25,7 @@ xfce4
 xfce4-terminal
 thunar
 thunar-volman
-lightdm
-lightdm-gtk-greeter
-accountsservice
+xinit
 xorg-server
 xf86-input-libinput
 xf86-video-vesa
@@ -108,11 +97,18 @@ for svc in hwclock modules sysctl hostname bootmisc syslog; do
   mkdir -p "$tmp/etc/runlevels/boot"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/boot/$svc"
 done
-for svc in dbus elogind NetworkManager lightdm; do
+for svc in dbus elogind NetworkManager; do
   mkdir -p "$tmp/etc/runlevels/default"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
 
+# Start XFCE with a private D-Bus session after the live root logs in on tty1.
+# This bypasses LightDM, whose greeter currently fails on the live image.
+cat > "$tmp/root/.profile" <<'EOF'
+if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
+  exec dbus-run-session startx /usr/bin/startxfce4 -- -nolisten tcp
+fi
+EOF
 cat > "$tmp/etc/lightdm/lightdm-gtk-greeter.conf" <<'EOF'
 [greeter]
 theme-name=Adwaita-dark
