@@ -35,6 +35,7 @@ xorg-server
 xf86-input-libinput
 xf86-video-vesa
 dbus
+dbus-x11
 elogind
 polkit
 networkmanager
