@@ -11,6 +11,10 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/root"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
+cat > "$tmp/etc/hosts" <<EOF
+127.0.0.1 localhost $HOSTNAME
+::1 localhost $HOSTNAME
+EOF
 cat > "$tmp/etc/fstab" <<'EOF'
 tmpfs / tmpfs rw,nosuid,nodev,mode=0755,size=2G 0 0
 EOF
