@@ -8,6 +8,8 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/usr/share/backgrounds/OrdekOS" \
   "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
   "$tmp/etc/runlevels/default" \
+  "$tmp/etc/runlevels/sysinit" \
+  "$tmp/etc/runlevels/boot" \
   "$tmp/root"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
@@ -15,16 +17,17 @@ cat > "$tmp/etc/hosts" <<EOF
 127.0.0.1 localhost $HOSTNAME
 ::1 localhost $HOSTNAME
 EOF
-cat > "$tmp/etc/fstab" <<'EOF'
-tmpfs / tmpfs rw,nosuid,nodev,mode=0755,size=2G 0 0
-EOF
 
 cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
 xfce4
 xfce4-session
 xfce4-panel
+xfce4-settings
 xfce4-terminal
+xfwm4
+xfdesktop
+xfconf
 thunar
 thunar-volman
 xinit
@@ -94,37 +97,29 @@ cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml"
 </channel>
 EOF
 
-# Configure the default XFCE session for the unprivileged desktop account.
-cat > "$tmp/etc/skel/.xinitrc" <<'EOF'
+# Start XFCE only after Xorg is ready, with its own D-Bus session.
+cat > "$tmp/root/.xinitrc" <<'EOF'
 #!/bin/sh
 exec dbus-run-session -- startxfce4
 EOF
-chmod 0755 "$tmp/etc/skel/.xinitrc"
+chmod 0755 "$tmp/root/.xinitrc"
+
+# The live console starts X only after an interactive root login on tty1.
+cat > "$tmp/root/.profile" <<'EOF'
+if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
+  exec startx
+fi
+EOF
+chmod 0644 "$tmp/root/.profile"
 
 for svc in devfs dmesg mdev hwdrivers modloop; do
-  mkdir -p "$tmp/etc/runlevels/sysinit"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/sysinit/$svc"
 done
 for svc in hwclock modules sysctl hostname bootmisc syslog; do
-  mkdir -p "$tmp/etc/runlevels/boot"
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/boot/$svc"
 done
 for svc in dbus elogind NetworkManager; do
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
-
-# Start the live desktop from the active root console. Xorg needs VT access;
-# running it as an unprivileged user in this minimal live image lacks seat setup.
-cat > "$tmp/root/.xinitrc" <<'EOF'
-#!/bin/sh
-exec startxfce4
-EOF
-chmod 0755 "$tmp/root/.xinitrc"
-
-cat > "$tmp/root/.profile" <<'EOF'
-if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
-  exec dbus-run-session -- startx
-fi
-EOF
 
 tar -czf "$HOSTNAME.apkovl.tar.gz" -C "$tmp" .

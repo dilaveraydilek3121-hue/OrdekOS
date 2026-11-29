@@ -12,7 +12,8 @@ profile_ordekos() {
     arch="x86_64"
     kernel_flavors="lts"
     apks="$apks
-        xfce4 xfce4-session xfce4-panel xfce4-terminal thunar thunar-volman
+        xfce4 xfce4-session xfce4-panel xfce4-settings xfce4-terminal
+        xfwm4 xfdesktop xfconf thunar thunar-volman
         xinit xterm exo xdg-utils desktop-file-utils shared-mime-info hicolor-icon-theme
         xorg-server xf86-input-libinput xf86-input-evdev xf86-video-vesa
         dbus dbus-x11 elogind polkit
