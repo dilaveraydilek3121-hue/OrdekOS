@@ -8,7 +8,6 @@ mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/usr/share/backgrounds/OrdekOS" \
   "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
   "$tmp/etc/runlevels/default" \
-  "$tmp/home/ordek/.config/xfce4/xfconf/xfce-perchannel-xml" \
   "$tmp/root"
 
 echo "$HOSTNAME" > "$tmp/etc/hostname"
@@ -91,25 +90,12 @@ cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml"
 </channel>
 EOF
 
-# A regular desktop account keeps GUI applications and D-Bus out of the root session.
-cat > "$tmp/etc/passwd" <<'EOF'
-ordek:x:1000:1000:OrdekOS User:/home/ordek:/bin/ash
-EOF
-cat > "$tmp/etc/group" <<'EOF'
-ordek:x:1000:
-EOF
-cat > "$tmp/etc/shadow" <<'EOF'
-ordek:!:0:0:99999:7:::
-EOF
-
-cp "$tmp/etc/skel/.gtkrc-2.0" "$tmp/home/ordek/.gtkrc-2.0"
-cp -R "$tmp/etc/skel/.config/." "$tmp/home/ordek/.config/"
-cat > "$tmp/home/ordek/.xinitrc" <<'EOF'
+# Configure the default XFCE session for the unprivileged desktop account.
+cat > "$tmp/etc/skel/.xinitrc" <<'EOF'
 #!/bin/sh
 exec dbus-run-session -- startxfce4
 EOF
-chmod 0755 "$tmp/home/ordek/.xinitrc"
-chown -R 1000:1000 "$tmp/home/ordek"
+chmod 0755 "$tmp/etc/skel/.xinitrc"
 
 for svc in devfs dmesg mdev hwdrivers modloop; do
   mkdir -p "$tmp/etc/runlevels/sysinit"
@@ -123,9 +109,14 @@ for svc in dbus elogind NetworkManager; do
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
 
-# Root console login hands the graphical session to the unprivileged desktop user.
+# Create the desktop account on first graphical login, then start XFCE as that user.
 cat > "$tmp/root/.profile" <<'EOF'
 if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
+  if ! id ordek >/dev/null 2>&1; then
+    adduser -D -u 1000 -h /home/ordek -s /bin/ash ordek
+    cp -R /etc/skel/. /home/ordek/
+    chown -R ordek:ordek /home/ordek
+  fi
   exec su - ordek -c startx
 fi
 EOF
