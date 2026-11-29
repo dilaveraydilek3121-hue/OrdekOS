@@ -109,22 +109,17 @@ for svc in dbus elogind NetworkManager; do
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
 
-# Create the desktop account on first graphical login, then start XFCE as that user.
+# Start the live desktop from the active root console. Xorg needs VT access;
+# running it as an unprivileged user in this minimal live image lacks seat setup.
+cat > "$tmp/root/.xinitrc" <<'EOF'
+#!/bin/sh
+exec startxfce4
+EOF
+chmod 0755 "$tmp/root/.xinitrc"
+
 cat > "$tmp/root/.profile" <<'EOF'
 if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
-  # The live root filesystem is a tmpfs; ensure the home path exists and is traversable.
-  chmod 0755 /
-  mkdir -p /home/ordek
-  chmod 0755 /home
-  if ! id ordek >/dev/null 2>&1; then
-    adduser -D -u 1000 -h /home/ordek -s /bin/ash ordek
-    cp -R /etc/skel/. /home/ordek/
-  fi
-  chown -R ordek:ordek /home/ordek
-  chmod 0755 /home
-  chmod 0700 /home/ordek
-  cd /home/ordek
-  exec su - ordek -c startx
+  exec dbus-run-session -- startx
 fi
 EOF
 
