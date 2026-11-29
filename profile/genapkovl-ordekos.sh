@@ -112,11 +112,18 @@ done
 # Create the desktop account on first graphical login, then start XFCE as that user.
 cat > "$tmp/root/.profile" <<'EOF'
 if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
+  # The live root filesystem is a tmpfs; ensure the home path exists and is traversable.
+  chmod 0755 /
+  mkdir -p /home/ordek
+  chmod 0755 /home
   if ! id ordek >/dev/null 2>&1; then
     adduser -D -u 1000 -h /home/ordek -s /bin/ash ordek
     cp -R /etc/skel/. /home/ordek/
-    chown -R ordek:ordek /home/ordek
   fi
+  chown -R ordek:ordek /home/ordek
+  chmod 0755 /home
+  chmod 0700 /home/ordek
+  cd /home/ordek
   exec su - ordek -c startx
 fi
 EOF
