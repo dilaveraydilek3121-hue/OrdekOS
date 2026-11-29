@@ -13,7 +13,7 @@ profile_ordekos() {
     kernel_flavors="lts"
     apks="$apks
         xfce4 xfce4-terminal thunar thunar-volman
-        xinit
+        xinit xterm exo xdg-utils desktop-file-utils shared-mime-info hicolor-icon-theme
         xorg-server xf86-input-libinput xf86-video-vesa
         dbus dbus-x11 elogind polkit
         networkmanager networkmanager-wifi
