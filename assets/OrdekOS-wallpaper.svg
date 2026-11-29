@@ -1,15 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#05080e"/><stop offset=".55" stop-color="#101722"/><stop offset="1" stop-color="#05070b"/></linearGradient>
- <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff7a18" stop-opacity="0"/><stop offset=".5" stop-color="#ff8a24" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+  <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#050505"/><stop offset=".55" stop-color="#090909"/><stop offset="1" stop-color="#020202"/>
+  </linearGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#ffb000"/><stop offset=".35" stop-color="#ff7900"/><stop offset=".7" stop-color="#e94d00"/><stop offset="1" stop-color="#6b2100"/>
+  </linearGradient>
+  <linearGradient id="orangeEdge" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#ffb000"/><stop offset=".45" stop-color="#ff7900"/><stop offset="1" stop-color="#a83c00"/>
+  </linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="22"/>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+    <stop stop-color="#fff"/><stop offset=".67" stop-color="#fff"/><stop offset=".68" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff7100"/>
+  </linearGradient>
 </defs>
-<rect width="1920" height="1080" fill="url(#bg)"/>
-<circle cx="1480" cy="500" r="330" fill="#ff7918" opacity=".12" filter="url(#glow)"/>
-<path d="M-80 780 C360 520 650 1050 1060 760 S1600 400 2020 650" fill="none" stroke="url(#wave)" stroke-width="115" opacity=".23" filter="url(#glow)"/>
-<path d="M-80 780 C360 520 650 1050 1060 760 S1600 400 2020 650" fill="none" stroke="url(#wave)" stroke-width="5" opacity=".85"/>
-<path d="M-100 900 C360 650 650 1120 1110 840 S1630 540 2030 760" fill="none" stroke="#ff8a24" stroke-width="2" opacity=".35"/>
-<path d="M-100 650 C300 420 700 900 1100 640 S1660 300 2030 520" fill="none" stroke="#ffb347" stroke-width="2" opacity=".22"/>
-<text x="120" y="180" fill="#f7f3ee" font-family="sans-serif" font-size="64" font-weight="700" letter-spacing="8">ÖRDEKOS</text>
-<text x="126" y="232" fill="#ff9a3c" font-family="sans-serif" font-size="22" letter-spacing="6">LINUX • LIGHTWEIGHT • YOUR DESKTOP</text>
+<rect width="1672" height="941" fill="url(#base)"/>
+<!-- soft orange light behind the flowing ribbons -->
+<g fill="none" stroke="#ff6a00" filter="url(#blur)" opacity=".7">
+ <path d="M-120 330 C170 80 320 230 510 -40" stroke-width="120"/>
+ <path d="M-90 500 C210 230 390 350 610 -20" stroke-width="95"/>
+ <path d="M500 1050 C760 730 940 825 1120 790 S1450 610 1740 330" stroke-width="120"/>
+ <path d="M740 1050 C1000 800 1180 830 1370 710 S1550 610 1740 560" stroke-width="90"/>
+</g>
+<!-- upper-left ribbons -->
+<path d="M-70 340 C110 190 290 230 420 125 C505 55 545 -20 600 -80 L760 -80 C650 45 590 125 485 195 C320 305 130 300 -70 475Z" fill="url(#orange)" opacity=".95"/>
+<path d="M-70 340 C110 190 290 230 420 125 C505 55 545 -20 600 -80" fill="none" stroke="#ff9a00" stroke-width="3"/>
+<path d="M-70 485 C115 315 300 315 470 210 C610 125 700 15 790 -80 L925 -80 C810 55 710 175 545 280 C360 400 160 420 -70 590Z" fill="#111" opacity=".9"/>
+<path d="M-70 485 C115 315 300 315 470 210 C610 125 700 15 790 -80" fill="none" stroke="#ff7900" stroke-width="2" opacity=".7"/>
+<!-- lower-right ribbons -->
+<path d="M500 1010 C675 850 800 780 945 770 C1085 760 1160 810 1280 755 C1440 680 1530 520 1745 365 L1745 535 C1555 665 1475 795 1320 850 C1170 905 1080 835 940 850 C790 865 700 935 625 1010Z" fill="url(#orange)" />
+<path d="M500 1010 C675 850 800 780 945 770 C1085 760 1160 810 1280 755 C1440 680 1530 520 1745 365" fill="none" stroke="#ffb000" stroke-width="3"/>
+<path d="M650 1010 C810 900 925 845 1050 840 C1190 835 1255 875 1400 795 C1535 720 1610 650 1745 610 L1745 760 C1600 820 1530 880 1400 930 L650 1010Z" fill="#1a0b04" opacity=".95"/>
+<path d="M650 1010 C810 900 925 845 1050 840 C1190 835 1255 875 1400 795 C1535 720 1610 650 1745 610" fill="none" stroke="#ff7900" stroke-width="2" opacity=".85"/>
+<!-- central crowned duck mark -->
+<g transform="translate(0 0)">
+ <path d="M738 278 L822 241 L918 253 L905 302 L965 401 L930 402 L965 453 L923 449 L882 492 L855 530 L731 541 L770 477 L806 438 L758 405 L724 410 L738 360Z" fill="#fff"/>
+ <path d="M770 408 L879 371 L845 414 C839 435 820 445 800 440 C784 435 774 422 770 408Z" fill="#080808"/>
+ <path d="M738 426 L789 437 L805 468 L660 481 L633 460 L721 425Z" fill="#ff8500"/>
+ <path d="M738 278 L822 241 L918 253 L905 302 L965 401 L930 402 L965 453 L923 449 L882 492 L855 530 L731 541 L770 477 L806 438 L758 405 L724 410 L738 360Z" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <path d="M738 275 L794 296 L823 240 L861 290 L917 251 L904 315 L756 338Z" fill="#ffbd00"/>
+</g>
+<text x="836" y="639" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="105" font-weight="700" letter-spacing="-4" fill="#fff">Ordek<tspan fill="#ff8200">OS</tspan></text>
+<g stroke="#ff8500" stroke-linecap="round">
+ <path d="M700 677 H734" stroke-width="6"/>
+ <path d="M760 677 H887" stroke-width="7"/>
+ <path d="M912 677 H970" stroke-width="5"/>
+</g>
 </svg>
