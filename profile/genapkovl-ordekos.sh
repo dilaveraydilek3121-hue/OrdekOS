@@ -26,6 +26,12 @@ xfce4-terminal
 thunar
 thunar-volman
 xinit
+xterm
+exo
+xdg-utils
+desktop-file-utils
+shared-mime-info
+hicolor-icon-theme
 xorg-server
 xf86-input-libinput
 xf86-video-vesa
