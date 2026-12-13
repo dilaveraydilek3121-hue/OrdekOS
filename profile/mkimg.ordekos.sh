@@ -11,7 +11,7 @@ profile_ordekos() {
     hostname="ordekos"
     kernel_flavors="lts"
     apks="$apks
-        openbox tint2 pcmanfm xterm
+        openbox tint2 pcmanfm xterm feh
         xinit xorg-server xf86-input-libinput xf86-video-vesa
         dbus dbus-x11
         networkmanager networkmanager-wifi wpa_supplicant
