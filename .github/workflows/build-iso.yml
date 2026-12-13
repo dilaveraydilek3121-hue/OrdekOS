@@ -22,6 +22,7 @@ jobs:
           ! grep -qiE 'xfce|xfwm|xfdesktop' profile/mkimg.ordekos.sh profile/genapkovl-ordekos.sh
           grep -q 'lightdm' profile/mkimg.ordekos.sh
           grep -q 'openbox' profile/mkimg.ordekos.sh
+          grep -q 'tint2' profile/mkimg.ordekos.sh
       - name: Build fresh Alpine-based live ISO
         run: |
           mkdir -p "${GITHUB_WORKSPACE}/out"
