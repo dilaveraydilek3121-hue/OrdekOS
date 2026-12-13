@@ -20,20 +20,27 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-      - name: Validate Debian live configuration
+
+      - name: Prepare and validate Debian live configuration
         run: |
           test -s assets/OrdekOS.png
           test -s config/package-lists/ordekos.list.chroot
           test -s config/includes.chroot/etc/lightdm/lightdm.conf.d/50-ordekos.conf
           test -s config/includes.chroot/etc/xdg/openbox/autostart
           ! grep -RqiE 'alpine|apk-tools|mkimage\.sh' config
+          mkdir -p config/includes.chroot/usr/share/backgrounds/OrdekOS
+          cp assets/OrdekOS.png config/includes.chroot/usr/share/backgrounds/OrdekOS/OrdekOS.png
+          chmod 0755 config/hooks/normal/*.hook.chroot
+          chmod 0755 config/includes.chroot/etc/xdg/openbox/autostart
+
       - name: Install Debian Live build tools
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+
       - name: Configure Debian 13 live image
         run: |
-          lb config \
+          sudo lb config \
             --distribution trixie \
             --architectures amd64 \
             --binary-images iso-hybrid \
@@ -42,6 +49,7 @@ jobs:
             --debian-installer false \
             --apt-recommends true \
             --bootappend-live "boot=live components username=ordekos locales=tr_TR.UTF-8 keyboard-layouts=tr"
+
       - name: Build live ISO
         run: |
           sudo lb build
@@ -51,6 +59,7 @@ jobs:
           sha256sum out/*.iso > out/SHA256SUMS.txt
           file out/*.iso
           ls -lh out/
+
       - name: Upload Debian ISO artifact
         uses: actions/upload-artifact@v4
         with:
