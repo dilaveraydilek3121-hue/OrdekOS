@@ -1,29 +1,38 @@
-# ÖrdekOS Linux
+# OrdekOS Duckling
 
-Alpine Linux tabanlı, Türkçe hedeflenen hafif masaüstü dağıtımı.
+OrdekOS Duckling is a minimal live Linux desktop based on Alpine Linux.
 
-## İlk hedef (0.1)
-- Alpine Linux x86_64
-- XFCE masaüstü (Xorg + D-Bus oturumu)
-- NetworkManager
-- Firefox ESR, Thunar, Mousepad ve temel araçlar
-- ÖrdekOS koyu tema ve duvar kâğıdı
-- GitHub Actions ile ISO derleme
+## Goals for 0.1
 
-## ISO oluşturma
-1. GitHub deposunda **Actions** sekmesini aç.
-2. **Build OrdekOS Linux ISO** iş akışını seç.
-3. **Run workflow** düğmesine bas.
-4. İşlem tamamlanınca workflow run sayfasındaki **Artifacts** bölümünden ISO paketini indir.
+- Alpine Linux 3.25
+- Separate x86 (32-bit) and x86_64 (64-bit) ISO builds
+- Openbox window manager
+- Tint2 panel and PCManFM desktop/file manager
+- Xorg with lightweight input/video drivers
+- NetworkManager for wired and wireless networking
+- Turkish-first project; localization is being developed
+- GitHub Actions builds the ISO in the cloud
 
-Her push da profil, varlık veya workflow değişiklikleri için derlemeyi tetikler.
+The first prototype intentionally omits a web browser, office suite, display manager, and installer to keep the image small.
 
-## Sanal makinede test
-- İşletim sistemi: Linux / Alpine Linux (64-bit) veya Other Linux (64-bit)
-- RAM: 3–4 GB
-- CPU: 2 çekirdek
-- Sanal disk: Live modda denemek için gerekli değil
-- ISO'yu sanal optik sürücüye bağla ve başlat.
-- Konsol girişinde root ile oturum açıldığında tty1 üzerinde XFCE otomatik başlar.
+## Build an ISO
 
-> Bu proje erken prototiptir. ISO derlemesinin başarılı olması masaüstünün sanal veya gerçek donanımda çalıştığını tek başına doğrulamaz. Gerçek diske kurulum henüz desteklenmez.
+1. Open the repository's **Actions** tab.
+2. Select **Build OrdekOS Duckling ISO**.
+3. Select **Run workflow** and choose the `duckling-0.1-openbox` branch.
+4. Wait for both architecture jobs to finish.
+5. Download the `OrdekOS-Duckling-0.1-x86` and/or `OrdekOS-Duckling-0.1-x86_64` artifact.
+
+Each artifact contains the ISO and a SHA-256 checksum file. Artifacts are retained for 7 days.
+
+## Test
+
+Test the ISO in a virtual machine before trying it on physical hardware. Start with 1 GB RAM and 1 CPU core; increase RAM if the graphical session is unstable. The live prototype starts Openbox after an interactive root login on tty1.
+
+## Current limitations
+
+- This is a live prototype, not an installer.
+- The live session currently uses the root account; do not treat it as a hardened daily-driver system.
+- Wi-Fi availability depends on the hardware's firmware support.
+- ISO build success does not prove that graphics, networking, audio, or input work on every computer.
+- Actual minimum RAM and storage requirements must be measured on tested hardware.
