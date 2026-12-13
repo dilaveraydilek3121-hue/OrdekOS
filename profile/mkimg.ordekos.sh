@@ -20,7 +20,7 @@ profile_ordekos() {
         networkmanager networkmanager-wifi network-manager-applet wpa_supplicant
         firefox-esr xterm mousepad
         feh
-        adwaita-icon-theme papirus-icon-theme
+        hicolor-icon-theme
         font-dejavu font-noto
         gvfs udisks2 dosfstools exfatprogs ntfs-3g
         bash coreutils util-linux e2fsprogs
