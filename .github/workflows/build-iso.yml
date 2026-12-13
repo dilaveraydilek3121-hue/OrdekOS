@@ -16,11 +16,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Prepare and validate Debian live configuration
         run: |
           test -s assets/OrdekOS.png
@@ -32,24 +31,27 @@ jobs:
           cp assets/OrdekOS.png config/includes.chroot/usr/share/backgrounds/OrdekOS/OrdekOS.png
           chmod 0755 config/hooks/normal/*.hook.chroot
           chmod 0755 config/includes.chroot/etc/xdg/openbox/autostart
-
-      - name: Install Debian Live build tools
+      - name: Install Debian Live build tools and archive keyring
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools
-
+          sudo apt-get install -y --no-install-recommends live-build debootstrap debian-archive-keyring squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools
       - name: Configure Debian 13 live image
         run: |
           sudo lb config \
             --distribution trixie \
+            --parent-distribution trixie \
             --architectures amd64 \
             --binary-images iso-hybrid \
             --archive-areas "main contrib non-free non-free-firmware" \
             --bootloader grub \
             --debian-installer false \
             --apt-recommends true \
+            --mirror-bootstrap https://deb.debian.org/debian/ \
+            --mirror-chroot https://deb.debian.org/debian/ \
+            --mirror-chroot-security https://security.debian.org/debian-security/ \
+            --mirror-binary https://deb.debian.org/debian/ \
+            --mirror-binary-security https://security.debian.org/debian-security/ \
             --bootappend-live "boot=live components username=ordekos locales=tr_TR.UTF-8 keyboard-layouts=tr"
-
       - name: Build live ISO
         run: |
           sudo lb build
@@ -59,7 +61,6 @@ jobs:
           sha256sum out/*.iso > out/SHA256SUMS.txt
           file out/*.iso
           ls -lh out/
-
       - name: Upload Debian ISO artifact
         uses: actions/upload-artifact@v4
         with:
