@@ -9,6 +9,7 @@ trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 mkdir -p "$TMP/etc/apk/keys" "$TMP/usr/share/backgrounds/OrdekOS" \
   "$TMP/etc/lightdm" "$TMP/root/.config/openbox" "$TMP/root/Desktop" \
   "$TMP/etc/xdg/tint2" "$TMP/usr/share/applications" \
+  "$TMP/usr/share/icons/hicolor/scalable/apps" \
   "$TMP/etc/runlevels/sysinit" "$TMP/etc/runlevels/boot" "$TMP/etc/runlevels/default"
 
 printf '%s\n' "$HOSTNAME" > "$TMP/etc/hostname"
@@ -22,6 +23,7 @@ if [ ! -s "$ROOT/OrdekOS.png" ]; then
   exit 1
 fi
 install -m 0644 "$ROOT/OrdekOS.png" "$TMP/usr/share/backgrounds/OrdekOS/OrdekOS.png"
+install -m 0644 "$ROOT/icons/"*.svg "$TMP/usr/share/icons/hicolor/scalable/apps/"
 
 cat > "$TMP/etc/lightdm/lightdm.conf" <<'EOF'
 [LightDM]
@@ -74,10 +76,11 @@ clock_format = %H:%M
 clock_tooltip = %A %d %B %Y
 clock_padding = 8 0
 launcher_padding = 6 4 6
-launcher_icon_size = 28
-launcher_item_app = /usr/share/applications/pcmanfm.desktop
-launcher_item_app = /usr/share/applications/xterm.desktop
-launcher_item_app = /usr/share/applications/mousepad.desktop
+launcher_icon_size = 32
+launcher_item_app = /usr/share/applications/ordekos-files.desktop
+launcher_item_app = /usr/share/applications/ordekos-browser.desktop
+launcher_item_app = /usr/share/applications/ordekos-terminal.desktop
+launcher_item_app = /usr/share/applications/ordekos-editor.desktop
 battery_padding = 4 0
 separator = new
 separator_background_id = 0
@@ -89,12 +92,49 @@ border_color = #ff8500 35
 EOF
 
 cat > "$TMP/root/.gtkrc-2.0" <<'EOF'
-gtk-icon-theme-name="Papirus-Dark"
-gtk-font-name="Noto Sans 10"
+gtk-icon-theme-name="hicolor"
+gtk-font-name="DejaVu Sans 10"
 EOF
 cat > "$TMP/root/.profile" <<'EOF'
 export LANG=tr_TR.UTF-8
 export LC_ALL=tr_TR.UTF-8
+EOF
+
+cat > "$TMP/usr/share/applications/ordekos-files.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Dosyalar
+Exec=pcmanfm
+Icon=ordekos-files
+Terminal=false
+Categories=System;FileManager;
+EOF
+cat > "$TMP/usr/share/applications/ordekos-browser.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Ordek Tarayıcı
+Exec=firefox
+Icon=ordekos-browser
+Terminal=false
+Categories=Network;WebBrowser;
+EOF
+cat > "$TMP/usr/share/applications/ordekos-terminal.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Exec=xterm
+Icon=ordekos-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+EOF
+cat > "$TMP/usr/share/applications/ordekos-editor.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Metin Düzenleyici
+Exec=mousepad
+Icon=ordekos-editor
+Terminal=false
+Categories=Utility;TextEditor;
 EOF
 
 cat > "$TMP/root/Desktop/Bilgisayar.desktop" <<'EOF'
@@ -103,7 +143,7 @@ Type=Application
 Name=Bilgisayar
 Comment=Dosya sistemi
 Exec=pcmanfm /
-Icon=computer
+Icon=ordekos-computer
 Terminal=false
 EOF
 cat > "$TMP/root/Desktop/Dosyalar.desktop" <<'EOF'
@@ -111,7 +151,7 @@ cat > "$TMP/root/Desktop/Dosyalar.desktop" <<'EOF'
 Type=Application
 Name=Dosyalar
 Exec=pcmanfm
-Icon=system-file-manager
+Icon=ordekos-files
 Terminal=false
 EOF
 cat > "$TMP/root/Desktop/Cop.desktop" <<'EOF'
@@ -119,14 +159,14 @@ cat > "$TMP/root/Desktop/Cop.desktop" <<'EOF'
 Type=Link
 Name=Çöp Kutusu
 URL=trash:///
-Icon=user-trash
+Icon=ordekos-trash
 EOF
 cat > "$TMP/root/Desktop/Terminal.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Terminal
 Exec=xterm
-Icon=utilities-terminal
+Icon=ordekos-terminal
 Terminal=false
 EOF
 cat > "$TMP/root/Desktop/Ordek-Tarayici.desktop" <<'EOF'
@@ -134,7 +174,15 @@ cat > "$TMP/root/Desktop/Ordek-Tarayici.desktop" <<'EOF'
 Type=Application
 Name=Ordek Tarayıcı
 Exec=firefox
-Icon=firefox
+Icon=ordekos-browser
+Terminal=false
+EOF
+cat > "$TMP/root/Desktop/Metin-Duzenleyici.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Metin Düzenleyici
+Exec=mousepad
+Icon=ordekos-editor
 Terminal=false
 EOF
 chmod 0755 "$TMP/root/Desktop/"*.desktop
