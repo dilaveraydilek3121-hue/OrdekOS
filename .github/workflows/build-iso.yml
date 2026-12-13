@@ -55,7 +55,7 @@ jobs:
               install -m 0644 /work/assets/OrdekOS.png /tmp/aports/scripts/OrdekOS.png
               mkdir -p /tmp/aports/scripts/icons
               cp /work/profile/icons/*.svg /tmp/aports/scripts/icons/
-              cp "$PACKAGER_PUBKEY" /tmp/aports/scripts/ordekos.rsa.pub
+              cp "$PACKAGER_PUBKEY" /tmp/aports/scripts/
               cd /tmp/aports/scripts
               ./mkimage.sh --arch x86_64 --profile ordekos --tag 0.4 \
                 --outdir /work/out --workdir /work/cache \
