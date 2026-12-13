@@ -10,12 +10,8 @@ cat > "$tmp/etc/hosts" <<EOF
 EOF
 cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
-lxsession
-lxpanel
 pcmanfm
 openbox
-lxterminal
-lxappearance
 lightdm
 lightdm-openrc
 lightdm-gtk-greeter
@@ -82,7 +78,7 @@ indicators=~host;~spacer;~clock;~spacer;~session;~power
 EOF
 cat > "$tmp/root/.config/openbox/autostart" <<'EOF'
 feh --bg-fill /usr/share/backgrounds/OrdekOS/OrdekOS.png &
-lxpanel &
+tint2 &
 pcmanfm --desktop &
 EOF
 cat > "$tmp/root/.gtkrc-2.0" <<'EOF'
