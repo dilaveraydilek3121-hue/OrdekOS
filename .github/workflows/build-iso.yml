@@ -42,6 +42,8 @@ jobs:
               install -m 0644 "$PUBKEY" /etc/apk/keys/
               cp "$PUBKEY" /work/profile/ordekos-signing.rsa.pub
               git clone --depth 1 --branch 3.25-stable https://github.com/alpinelinux/aports.git /tmp/aports
+              # apk 3.x removed --no-chown; strip the obsolete flag from Alpine's mkimage script.
+              sed -i 's/ --no-chown//g' /tmp/aports/scripts/mkimage.sh
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
               export PROFILE_DIR=/work
