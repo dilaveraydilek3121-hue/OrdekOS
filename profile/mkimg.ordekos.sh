@@ -13,7 +13,7 @@ profile_ordekos() {
     arch="x86_64"
     kernel_flavors="lts"
     apks="$apks
-        openbox tint2 pcmanfm pcmanfm-gtk2
+        openbox tint2 pcmanfm
         lightdm lightdm-openrc lightdm-gtk-greeter
         xorg-server xf86-input-libinput xf86-video-vesa mesa-dri-gallium
         dbus dbus-x11 elogind polkit
