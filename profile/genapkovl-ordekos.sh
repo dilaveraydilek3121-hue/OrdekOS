@@ -6,8 +6,8 @@ trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/usr/share/backgrounds/OrdekOS" \
-  "$tmp/etc/skel/.config/openbox" \
-  "$tmp/etc/skel/.config/tint2" \
+  "$tmp/root/.config/openbox" \
+  "$tmp/root/.config/tint2" \
   "$tmp/etc/runlevels/default" \
   "$tmp/etc/runlevels/sysinit" \
   "$tmp/etc/runlevels/boot" \
@@ -45,12 +45,12 @@ if [ -f "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" ]; then
   cp "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" "$tmp/usr/share/backgrounds/OrdekOS/OrdekOS.svg"
 fi
 
-cat > "$tmp/etc/skel/.config/openbox/autostart" <<'EOF'
+cat > "$tmp/root/.config/openbox/autostart" <<'EOF'
 feh --bg-fill /usr/share/backgrounds/OrdekOS/OrdekOS.svg &
 tint2 &
 pcmanfm --desktop &
 EOF
-cat > "$tmp/etc/skel/.config/tint2/tint2rc" <<'EOF'
+cat > "$tmp/root/.config/tint2/tint2rc" <<'EOF'
 panel_monitor = all
 panel_position = bottom center horizontal
 panel_size = 100% 30
