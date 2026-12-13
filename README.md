@@ -1,29 +1,31 @@
-# ÖrdekOS Linux
+# OrdekOS Duckling 0.2
 
-Alpine Linux tabanlı, Türkçe hedeflenen hafif masaüstü dağıtımı.
+Alpine Linux tabanlı, düşük donanım hedefli grafik masaüstü işletim sistemi.
 
-## İlk hedef (0.1)
-- Alpine Linux x86_64
-- XFCE masaüstü (Xorg + D-Bus oturumu)
-- NetworkManager
-- Firefox ESR, Thunar, Mousepad ve temel araçlar
-- ÖrdekOS koyu tema ve duvar kâğıdı
-- GitHub Actions ile ISO derleme
+## Masaüstü ve açılış
+- XFCE tamamen kaldırıldı.
+- LXDE (Openbox, LXPanel, PCManFM) kullanılır.
+- LightDM grafik oturum yöneticisi kurulur.
+- Canlı USB oturumunda root otomatik giriş yapar ve grafik masaüstü açılır.
+- OrdekOS PNG görseli masaüstü duvar kâğıdıdır.
 
-## ISO oluşturma
-1. GitHub deposunda **Actions** sekmesini aç.
-2. **Build OrdekOS Linux ISO** iş akışını seç.
-3. **Run workflow** düğmesine bas.
-4. İşlem tamamlanınca workflow run sayfasındaki **Artifacts** bölümünden ISO paketini indir.
+## Dahil edilenler
+- NetworkManager ve Wi-Fi araçları
+- Firefox ESR
+- Mousepad metin düzenleyici, Ristretto görsel görüntüleyici, File Roller arşiv yöneticisi
+- Ses denetimi, ALSA araçları
+- USB, MTP, SMB, NTFS ve exFAT dosya sistemi desteği
+- Xorg ve Mesa grafik altyapısı
+- Türkçe yerel ayar hedefi
 
-Her push da profil, varlık veya workflow değişiklikleri için derlemeyi tetikler.
+## Donanım hedefi
+- Minimum hedef: 2 GB RAM
+- Önerilen: 4 GB RAM, çift çekirdekli 64-bit işlemci
+- Mimari: x86_64
 
-## Sanal makinede test
-- İşletim sistemi: Linux / Alpine Linux (64-bit) veya Other Linux (64-bit)
-- RAM: 3–4 GB
-- CPU: 2 çekirdek
-- Sanal disk: Live modda denemek için gerekli değil
-- ISO'yu sanal optik sürücüye bağla ve başlat.
-- Konsol girişinde root ile oturum açıldığında tty1 üzerinde XFCE otomatik başlar.
+2 GB RAM hedefi tasarım hedefidir; gerçek uyumluluk ve performans farklı bilgisayarlarda canlı USB/VM testi gerektirir. Eski ekran kartlarında hızlandırma olmayabilir.
 
-> Bu proje erken prototiptir. ISO derlemesinin başarılı olması masaüstünün sanal veya gerçek donanımda çalıştığını tek başına doğrulamaz. Gerçek diske kurulum henüz desteklenmez.
+## ISO
+GitHub Actions > Build OrdekOS Duckling ISO iş akışındaki son başarılı çalışmanın Artifacts bölümünden OrdekOS-Duckling-0.2-LXDE-x86_64 paketini indir.
+
+Bu sürüm canlı ISO'dur. Gerçek diske kurulum sihirbazı bu yapılandırmada henüz sunulmamaktadır.
