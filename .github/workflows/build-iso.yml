@@ -48,6 +48,9 @@ jobs:
               sed -i "s/ --no-chown//g" "$MKIMAGE"
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
+              # mkimage resolves custom apkovl scripts from the current working directory.
+              install -m 0755 /work/profile/genapkovl-ordekos.sh /work/genapkovl-ordekos.sh
+              test -x /work/genapkovl-ordekos.sh
               export PROFILE_DIR=/work
               "$MKIMAGE" \
                 --tag v3.25 \
