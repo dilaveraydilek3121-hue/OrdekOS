@@ -23,6 +23,11 @@ if [ ! -s "$ROOT/OrdekOS.png" ]; then
   exit 1
 fi
 install -m 0644 "$ROOT/OrdekOS.png" "$TMP/usr/share/backgrounds/OrdekOS/OrdekOS.png"
+if [ ! -s "$ROOT/ordekos.rsa.pub" ]; then
+  echo "ERROR: OrdekOS repository signing key missing" >&2
+  exit 1
+fi
+install -m 0644 "$ROOT/ordekos.rsa.pub" "$TMP/etc/apk/keys/ordekos.rsa.pub"
 install -m 0644 "$ROOT/icons/"*.svg "$TMP/usr/share/icons/hicolor/scalable/apps/"
 
 cat > "$TMP/etc/lightdm/lightdm.conf" <<'EOF'
