@@ -8,7 +8,7 @@ trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 
 mkdir -p "$TMP/etc/apk/keys" "$TMP/usr/share/backgrounds/OrdekOS" \
   "$TMP/etc/lightdm" "$TMP/root/.config/openbox" "$TMP/root/Desktop" \
-  "$TMP/etc/xdg/tint2" "$TMP/usr/share/applications" \\
+  "$TMP/etc/xdg/tint2" "$TMP/usr/share/applications" \
   "$TMP/etc/runlevels/sysinit" "$TMP/etc/runlevels/boot" "$TMP/etc/runlevels/default"
 
 printf '%s\n' "$HOSTNAME" > "$TMP/etc/hostname"
@@ -35,8 +35,6 @@ EOF
 
 cat > "$TMP/etc/lightdm/lightdm-gtk-greeter.conf" <<'EOF'
 [greeter]
-theme-name=Adwaita-dark
-icon-theme-name=Papirus-Dark
 background=/usr/share/backgrounds/OrdekOS/OrdekOS.png
 EOF
 
@@ -78,7 +76,6 @@ clock_padding = 8 0
 launcher_padding = 6 4 6
 launcher_icon_size = 28
 launcher_item_app = /usr/share/applications/pcmanfm.desktop
-launcher_item_app = /usr/share/applications/firefox.desktop
 launcher_item_app = /usr/share/applications/xterm.desktop
 launcher_item_app = /usr/share/applications/mousepad.desktop
 battery_padding = 4 0
@@ -92,7 +89,6 @@ border_color = #ff8500 35
 EOF
 
 cat > "$TMP/root/.gtkrc-2.0" <<'EOF'
-gtk-theme-name="Adwaita-dark"
 gtk-icon-theme-name="Papirus-Dark"
 gtk-font-name="Noto Sans 10"
 EOF
@@ -125,14 +121,6 @@ Name=Çöp Kutusu
 URL=trash:///
 Icon=user-trash
 EOF
-cat > "$TMP/root/Desktop/Ayarlar.desktop" <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=Ayarlar
-Exec=lxappearance
-Icon=preferences-system
-Terminal=false
-EOF
 cat > "$TMP/root/Desktop/Terminal.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
@@ -149,12 +137,11 @@ Exec=firefox
 Icon=firefox
 Terminal=false
 EOF
-chmod 0644 "$TMP/root/Desktop/"*.desktop
+chmod 0755 "$TMP/root/Desktop/"*.desktop
 
 for svc in devfs dmesg mdev hwdrivers modloop; do
   ln -sf "/etc/init.d/$svc" "$TMP/etc/runlevels/sysinit/$svc"
 done
-mkdir -p "$TMP/etc/runlevels/sysinit" "$TMP/etc/runlevels/boot" "$TMP/etc/runlevels/default"
 for svc in hwclock modules sysctl hostname bootmisc syslog; do
   ln -sf "/etc/init.d/$svc" "$TMP/etc/runlevels/boot/$svc"
 done
