@@ -37,8 +37,10 @@ jobs:
               apk add --no-cache alpine-sdk abuild apk-tools alpine-conf
               apk add --no-cache bash coreutils git squashfs-tools xorriso syslinux grub
               abuild-keygen -a -n
-              install -m 0644 /root/.abuild/*.rsa.pub /etc/apk/keys/
-              cp /root/.abuild/*.rsa.pub /work/profile/ordekos-signing.rsa.pub
+              PUBKEY="$(find /root -type f -name "*.rsa.pub" -print -quit)"
+              test -n "$PUBKEY"
+              install -m 0644 "$PUBKEY" /etc/apk/keys/
+              cp "$PUBKEY" /work/profile/ordekos-signing.rsa.pub
               git clone --depth 1 --branch 3.25-stable https://github.com/alpinelinux/aports.git /tmp/aports
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
