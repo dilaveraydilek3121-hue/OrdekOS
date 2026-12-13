@@ -53,6 +53,8 @@ jobs:
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
               install -m 0644 /work/assets/OrdekOS.png /tmp/aports/scripts/OrdekOS.png
+          mkdir -p /tmp/aports/scripts/icons
+          cp /work/profile/icons/*.svg /tmp/aports/scripts/icons/
               cd /tmp/aports/scripts
               ./mkimage.sh --arch x86_64 --profile ordekos --tag 0.4 \
                 --outdir /work/out --workdir /work/cache \
