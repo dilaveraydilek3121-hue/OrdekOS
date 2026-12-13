@@ -200,7 +200,7 @@ done
 for svc in hwclock modules sysctl hostname bootmisc syslog; do
   ln -sf "/etc/init.d/$svc" "$TMP/etc/runlevels/boot/$svc"
 done
-for svc in dbus elogind NetworkManager lightdm; do
+for svc in dbus elogind networkmanager lightdm; do
   ln -sf "/etc/init.d/$svc" "$TMP/etc/runlevels/default/$svc"
 done
 
