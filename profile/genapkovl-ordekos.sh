@@ -12,6 +12,8 @@ cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
 pcmanfm
 openbox
+tint2
+xterm
 lightdm
 lightdm-openrc
 lightdm-gtk-greeter
@@ -80,6 +82,7 @@ cat > "$tmp/root/.config/openbox/autostart" <<'EOF'
 feh --bg-fill /usr/share/backgrounds/OrdekOS/OrdekOS.png &
 tint2 &
 pcmanfm --desktop &
+nm-applet &
 EOF
 cat > "$tmp/root/.gtkrc-2.0" <<'EOF'
 gtk-theme-name="Adwaita-dark"
