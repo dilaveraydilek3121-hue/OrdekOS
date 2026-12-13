@@ -2,13 +2,14 @@
 set -eu
 
 HOSTNAME="${1:-ordekos}"
-ROOT="${PROFILE_DIR:-$(pwd)}"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT HUP INT TERM
 
 mkdir -p "$TMP/etc/apk/keys" "$TMP/usr/share/backgrounds/OrdekOS" \
   "$TMP/etc/lightdm" "$TMP/root/.config/openbox" "$TMP/root/Desktop" \
-  "$TMP/etc/xdg/tint2" "$TMP/usr/share/applications"
+  "$TMP/etc/xdg/tint2" "$TMP/usr/share/applications" \\
+  "$TMP/etc/runlevels/sysinit" "$TMP/etc/runlevels/boot" "$TMP/etc/runlevels/default"
 
 printf '%s\n' "$HOSTNAME" > "$TMP/etc/hostname"
 cat > "$TMP/etc/hosts" <<EOF
