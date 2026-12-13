@@ -1,30 +1,29 @@
-# OrdekOS Duckling 0.2
+# OrdekOS 0.4
 
-Alpine Linux tabanlı, düşük donanım hedefli grafik masaüstü işletim sistemi.
+OrdekOS, x86_64 bilgisayarlar için Alpine Linux 3.22 tabanlı hafif bir canlı (live) işletim sistemi denemesidir.
 
-## Masaüstü ve açılış
-- XFCE tamamen kaldırıldı.
-- Openbox pencere yöneticisi, LXPanel görev çubuğu ve PCManFM masaüstü/dosya yöneticisi kullanılır.
-- LightDM grafik oturum yöneticisi kurulur ve canlı oturum masaüstüne otomatik giriş yapar.
-- OrdekOS PNG görseli masaüstü duvar kâğıdıdır.
+## Masaüstü
 
-## Dahil edilenler
-- NetworkManager, Wi-Fi ve ağ paneli
-- Firefox ESR
-- Mousepad metin düzenleyici, Ristretto görsel görüntüleyici, File Roller arşiv yöneticisi
-- Ses denetimi, ALSA araçları
-- USB ve taşınabilir depolama dosya sistemi araçları
+- Openbox pencere yöneticisi
+- tint2 görev çubuğu ve sistem tepsisi
+- PCManFM masaüstü ve dosya yöneticisi
+- LightDM oturum yöneticisi
+- OrdekOS duvar kâğıdı ve SVG uygulama simgeleri
+
+## Uygulamalar ve donanım
+
+- Firefox ESR, Mousepad ve xterm
 - Xorg ve Mesa grafik altyapısı
-- Türkçe yerel ayar hedefi
+- NetworkManager, Wi-Fi ve ağ simgesi
+- GVFS, UDisks2 ve yaygın taşınabilir disk dosya sistemi araçları
+- x86_64 mimarisi
 
-## Donanım hedefi
-- Minimum hedef: 2 GB RAM
-- Önerilen: 4 GB RAM, çift çekirdekli 64-bit işlemci
-- Mimari: x86_64
+## Kullanım ve test
 
-2 GB RAM hedefi tasarım hedefidir; gerçek uyumluluk ve performans farklı bilgisayarlarda canlı USB/VM testi gerektirir. Firefox gibi ağır uygulamalar 2 GB RAM'de yavaşlayabilir.
+Bu sürüm canlı ISO'dur; bu yapılandırmada diske kurulum sihirbazı bulunmaz. Önce VirtualBox üzerinde, ardından mümkünse gerçek donanımda test edilmelidir.
 
-## ISO
-GitHub Actions > Build OrdekOS Duckling ISO iş akışındaki son başarılı çalışmanın Artifacts bölümünden OrdekOS-Duckling-0.2-Openbox-x86_64 paketini indir.
+Önerilen sanal makine ayarı: 2 CPU, 4 GB RAM, 128 MB video belleği ve VMSVGA grafik denetleyicisi. Bu değerler test başlangıcı içindir; donanım uyumluluğu garantisi değildir.
 
-Bu sürüm canlı ISO'dur. Gerçek diske kurulum sihirbazı bu yapılandırmada henüz sunulmamaktadır.
+## ISO oluşturma
+
+GitHub Actions bölümünden **Build OrdekOS Alpine ISO** iş akışının son başarılı çalışmasını açıp **OrdekOS-Alpine-0.4-x86_64** artifact'ini indirin. Derlemenin başarılı olması ISO'nun üretildiğini doğrular; masaüstünün açıldığını doğrulamaz. Bunun için ayrıca sanal makine veya gerçek donanım testi gerekir.
