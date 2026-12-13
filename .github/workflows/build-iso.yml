@@ -45,7 +45,7 @@ jobs:
               MKIMAGE="$(find /tmp/aports -type f -name mkimage.sh -print -quit)"
               test -n "$MKIMAGE"
               # Remove the obsolete apk option if this aports version still contains it.
-              sed -i 's/ --no-chown//g' "$MKIMAGE"
+              sed -i "s/ --no-chown//g" "$MKIMAGE"
               install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
               install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
               export PROFILE_DIR=/work
