@@ -7,6 +7,7 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/usr/share/backgrounds/OrdekOS" \
   "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
+  "$tmp/root/.config/xfce4/xfconf/xfce-perchannel-xml" \
   "$tmp/etc/runlevels/default" \
   "$tmp/etc/runlevels/sysinit" \
   "$tmp/etc/runlevels/boot" \
@@ -63,9 +64,11 @@ EOF
 if [ -f "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" ]; then
   cp "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" "$tmp/etc/apk/keys/"
 fi
-if [ -f "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" ]; then
-  cp "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" "$tmp/usr/share/backgrounds/OrdekOS/OrdekOS.svg"
+if [ ! -s "$PROFILE_DIR/assets/OrdekOS.png" ]; then
+  echo "ERROR: assets/OrdekOS.png is missing or empty" >&2
+  exit 1
 fi
+install -m 0644 "$PROFILE_DIR/assets/OrdekOS.png" "$tmp/usr/share/backgrounds/OrdekOS/OrdekOS.png"
 
 cat > "$tmp/etc/skel/.gtkrc-2.0" <<'EOF'
 gtk-theme-name="Adwaita-dark"
@@ -88,7 +91,22 @@ cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml"
     <property name="screen0" type="empty">
       <property name="monitorVirtual-0" type="empty">
         <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/usr/share/backgrounds/OrdekOS/OrdekOS.svg"/>
+          <property name="last-image" type="string" value="/usr/share/backgrounds/OrdekOS/OrdekOS.png"/>
+          <property name="image-style" type="int" value="5"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+EOF
+cat > "$tmp/root/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitorVirtual-0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/OrdekOS/OrdekOS.png"/>
           <property name="image-style" type="int" value="5"/>
         </property>
       </property>
