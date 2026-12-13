@@ -1,65 +1,60 @@
-name: Build OrdekOS Duckling ISO
+name: Build OrdekOS Debian ISO
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "profile/**"
+      - "config/**"
       - "assets/**"
       - ".github/workflows/build-iso.yml"
       - "README.md"
+
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-      - name: Validate OrdekOS profile
+      - name: Validate Debian live configuration
         run: |
           test -s assets/OrdekOS.png
-          ! grep -qiE 'xfce|xfwm|xfdesktop' profile/mkimg.ordekos.sh profile/genapkovl-ordekos.sh
-          grep -q 'lightdm' profile/mkimg.ordekos.sh
-          grep -q 'openbox' profile/mkimg.ordekos.sh
-          grep -q 'tint2' profile/mkimg.ordekos.sh
-      - name: Build fresh Alpine-based live ISO
+          test -s config/package-lists/ordekos.list.chroot
+          test -s config/includes.chroot/etc/lightdm/lightdm.conf.d/50-ordekos.conf
+          test -s config/includes.chroot/etc/xdg/openbox/autostart
+          ! grep -RqiE 'alpine|apk-tools|mkimage\.sh' config
+      - name: Install Debian Live build tools
         run: |
-          mkdir -p "${GITHUB_WORKSPACE}/out"
-          docker run --privileged --rm \
-            -v "${GITHUB_WORKSPACE}:/work" \
-            -w /work \
-            alpine:3.22 sh -euxc '
-              apk add --no-cache alpine-sdk abuild apk-tools alpine-conf
-              apk add --no-cache bash coreutils git squashfs-tools xorriso syslinux grub
-              abuild-keygen -a -n
-              install -m 0644 /root/.abuild/*.rsa.pub /etc/apk/keys/
-              export PACKAGER_PRIVKEY="$(find /root/.abuild -maxdepth 1 -name "*.rsa" -type f | head -n 1)"
-              cp /root/.abuild/*.rsa.pub /work/profile/ordekos-signing.rsa.pub
-              git clone --depth 1 --branch 3.22-stable https://github.com/alpinelinux/aports.git /tmp/aports
-              install -m 0644 /work/profile/mkimg.ordekos.sh /tmp/aports/scripts/mkimg.ordekos.sh
-              install -m 0755 /work/profile/genapkovl-ordekos.sh /tmp/aports/scripts/genapkovl-ordekos.sh
-              install -m 0755 /work/profile/genapkovl-ordekos.sh /work/genapkovl-ordekos.sh
-              export PROFILE_DIR=/work
-              /tmp/aports/scripts/mkimage.sh \
-                --tag v3.22 \
-                --outdir /work/out \
-                --arch x86_64 \
-                --hostkeys \
-                --repository https://dl-cdn.alpinelinux.org/alpine/v3.22/main \
-                --repository https://dl-cdn.alpinelinux.org/alpine/v3.22/community \
-                --profile ordekos
-            '
-      - name: Verify ISO and create checksum
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+      - name: Configure Debian 13 live image
         run: |
-          test -s out/OrdekOS-Duckling-v3.22-x86_64.iso
+          lb config \
+            --distribution trixie \
+            --architectures amd64 \
+            --binary-images iso-hybrid \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --bootloader grub \
+            --debian-installer false \
+            --apt-recommends true \
+            --bootappend-live "boot=live components username=ordekos locales=tr_TR.UTF-8 keyboard-layouts=tr"
+      - name: Build live ISO
+        run: |
+          sudo lb build
+          test -s live-image-amd64.hybrid.iso
+          mkdir -p out
+          cp live-image-amd64.hybrid.iso out/OrdekOS-Debian-0.3-amd64.iso
           sha256sum out/*.iso > out/SHA256SUMS.txt
           file out/*.iso
           ls -lh out/
-      - name: Upload fresh ISO artifact
+      - name: Upload Debian ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OrdekOS-Duckling-0.2-Openbox-x86_64
+          name: OrdekOS-Debian-0.3-amd64
           path: out/*
           if-no-files-found: error
           retention-days: 14
