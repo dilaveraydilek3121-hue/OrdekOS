@@ -6,7 +6,8 @@ trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$tmp/etc/apk/keys" \
   "$tmp/usr/share/backgrounds/OrdekOS" \
-  "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml" \
+  "$tmp/etc/skel/.config/openbox" \
+  "$tmp/etc/skel/.config/tint2" \
   "$tmp/etc/runlevels/default" \
   "$tmp/etc/runlevels/sysinit" \
   "$tmp/etc/runlevels/boot" \
@@ -20,44 +21,20 @@ EOF
 
 cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
-xfce4
-xfce4-session
-xfce4-panel
-xfce4-settings
-xfce4-terminal
-xfwm4
-xfdesktop
-xfconf
-thunar
-thunar-volman
-xinit
+openbox
+tint2
+pcmanfm
 xterm
-exo
-xdg-utils
-desktop-file-utils
-shared-mime-info
-hicolor-icon-theme
+xinit
 xorg-server
 xf86-input-libinput
-xf86-input-evdev
 xf86-video-vesa
 dbus
 dbus-x11
-elogind
-polkit
 networkmanager
 networkmanager-wifi
-firefox-esr
-mousepad
-ristretto
-pavucontrol
-alsa-utils
-adwaita-icon-theme
-papirus-icon-theme
-font-noto
-font-noto-emoji
-doas
-sudo
+wpa_supplicant
+font-dejavu
 EOF
 
 if [ -f "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" ]; then
@@ -67,44 +44,35 @@ if [ -f "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" ]; then
   cp "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" "$tmp/usr/share/backgrounds/OrdekOS/OrdekOS.svg"
 fi
 
-cat > "$tmp/etc/skel/.gtkrc-2.0" <<'EOF'
-gtk-theme-name="Adwaita-dark"
-gtk-icon-theme-name="Papirus-Dark"
-gtk-font-name="Noto Sans 10"
+cat > "$tmp/etc/skel/.config/openbox/autostart" <<'EOF'
+xsetroot -solid "#18202b" &
+tint2 &
+pcmanfm --desktop &
 EOF
-cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml" <<'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xsettings" version="1.0">
-  <property name="Net" type="empty">
-    <property name="ThemeName" type="string" value="Adwaita-dark"/>
-    <property name="IconThemeName" type="string" value="Papirus-Dark"/>
-  </property>
-</channel>
-EOF
-cat > "$tmp/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" <<'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xfce4-desktop" version="1.0">
-  <property name="backdrop" type="empty">
-    <property name="screen0" type="empty">
-      <property name="monitorVirtual-0" type="empty">
-        <property name="workspace0" type="empty">
-          <property name="last-image" type="string" value="/usr/share/backgrounds/OrdekOS/OrdekOS.svg"/>
-          <property name="image-style" type="int" value="5"/>
-        </property>
-      </property>
-    </property>
-  </property>
-</channel>
+cat > "$tmp/etc/skel/.config/tint2/tint2rc" <<'EOF'
+panel_monitor = all
+panel_position = bottom center horizontal
+panel_size = 100% 30
+panel_margin = 0 0
+panel_padding = 6 3 6
+panel_background_id = 1
+wm_menu = 1
+panel_dock = 0
+panel_layer = bottom
+panel_items = TSC
+rounded = 0
+border_width = 0
+background_color = #18202b 90
+border_color = #18202b 0
 EOF
 
-# Start XFCE only after Xorg is ready, with its own D-Bus session.
 cat > "$tmp/root/.xinitrc" <<'EOF'
 #!/bin/sh
-exec dbus-run-session -- startxfce4
+exec dbus-run-session -- openbox-session
 EOF
 chmod 0755 "$tmp/root/.xinitrc"
 
-# The live console starts X only after an interactive root login on tty1.
+# Start the graphical live session after an interactive root login on tty1.
 cat > "$tmp/root/.profile" <<'EOF'
 if [ "$(tty 2>/dev/null)" = "/dev/tty1" ] && [ -z "$DISPLAY" ]; then
   exec startx
@@ -118,7 +86,7 @@ done
 for svc in hwclock modules sysctl hostname bootmisc syslog; do
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/boot/$svc"
 done
-for svc in dbus elogind NetworkManager; do
+for svc in dbus NetworkManager; do
   ln -sf "/etc/init.d/$svc" "$tmp/etc/runlevels/default/$svc"
 done
 
