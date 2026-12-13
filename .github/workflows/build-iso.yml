@@ -30,6 +30,7 @@ jobs:
 
       - name: Prepare and validate Debian live configuration
         run: |
+          set -eu
           test -s assets/OrdekOS.png
           test -s config/package-lists/ordekos.list.chroot
           test -s config/includes.chroot/etc/lightdm/lightdm.conf.d/50-ordekos.conf
@@ -42,14 +43,16 @@ jobs:
 
       - name: Configure Debian 13 live image
         run: |
+          set -eu
+          rm -f config/binary config/bootstrap config/chroot config/common config/source
           lb config \
             --distribution trixie \
             --architectures amd64 \
             --linux-flavours amd64 \
             --binary-images iso-hybrid \
             --archive-areas "main contrib non-free non-free-firmware" \
-            --bootloader grub \
-            --debian-installer false \
+            --bootloaders "syslinux grub-efi" \
+            --debian-installer none \
             --apt-recommends true \
             --mirror-bootstrap https://deb.debian.org/debian/ \
             --mirror-chroot https://deb.debian.org/debian/ \
@@ -57,9 +60,11 @@ jobs:
             --mirror-binary https://deb.debian.org/debian/ \
             --mirror-binary-security https://security.debian.org/debian-security/ \
             --bootappend-live "boot=live components username=ordekos locales=tr_TR.UTF-8 keyboard-layouts=tr"
+          lb config --validate
 
       - name: Build live ISO
         run: |
+          set -eu
           lb build
           test -s live-image-amd64.hybrid.iso
           mkdir -p out
