@@ -2,7 +2,7 @@
 HOSTNAME="${1:-ordekos}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-mkdir -p "$tmp/etc/apk/keys" "$tmp/usr/share/backgrounds/OrdekOS" "$tmp/etc/lightdm" "$tmp/etc/runlevels/default" "$tmp/etc/runlevels/sysinit" "$tmp/etc/runlevels/boot" "$tmp/root/.config/openbox" "$tmp/root/.config/lxsession/LXDE" "$tmp/root"
+mkdir -p "$tmp/etc/apk/keys" "$tmp/usr/share/backgrounds/OrdekOS" "$tmp/etc/lightdm" "$tmp/etc/runlevels/default" "$tmp/etc/runlevels/sysinit" "$tmp/etc/runlevels/boot" "$tmp/root/.config/openbox" "$tmp/root"
 echo "$HOSTNAME" > "$tmp/etc/hostname"
 cat > "$tmp/etc/hosts" <<EOF
 127.0.0.1 localhost $HOSTNAME
@@ -10,7 +10,6 @@ cat > "$tmp/etc/hosts" <<EOF
 EOF
 cat > "$tmp/etc/apk/world" <<'EOF'
 alpine-base
-lxde
 lxsession
 lxpanel
 pcmanfm
@@ -39,10 +38,7 @@ ristretto
 file-roller
 pavucontrol
 alsa-utils
-feh
-adwaita-gtk2-theme
-adwaita-gtk3-theme
-adwaita-icon-theme
+fehadwaita-icon-theme
 papirus-icon-theme
 font-dejavu
 font-noto
@@ -72,7 +68,7 @@ cat > "$tmp/etc/lightdm/lightdm.conf" <<'EOF'
 minimum-display-number=0
 [Seat:*]
 greeter-session=lightdm-gtk-greeter
-user-session=LXDE
+user-session=openbox
 autologin-user=root
 autologin-user-timeout=0
 EOF
@@ -85,13 +81,8 @@ indicators=~host;~spacer;~clock;~spacer;~session;~power
 EOF
 cat > "$tmp/root/.config/openbox/autostart" <<'EOF'
 feh --bg-fill /usr/share/backgrounds/OrdekOS/OrdekOS.png &
-lxpanel --profile LXDE &
-pcmanfm --desktop --profile LXDE &
-EOF
-cat > "$tmp/root/.config/lxsession/LXDE/autostart" <<'EOF'
-@lxpanel --profile LXDE
-@pcmanfm --desktop --profile LXDE
-@feh --bg-fill /usr/share/backgrounds/OrdekOS/OrdekOS.png
+lxpanel &
+pcmanfm --desktop &
 EOF
 cat > "$tmp/root/.gtkrc-2.0" <<'EOF'
 gtk-theme-name="Adwaita-dark"
