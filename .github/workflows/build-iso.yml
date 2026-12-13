@@ -30,6 +30,9 @@ jobs:
           sh -n profile/mkimg.ordekos.sh
           grep -q 'profile_ordekos()' profile/mkimg.ordekos.sh
           grep -q 'OrdekOS.png' profile/genapkovl-ordekos.sh
+          grep -q 'networkmanager-openrc' profile/mkimg.ordekos.sh
+          grep -q 'for svc in dbus elogind networkmanager lightdm' profile/genapkovl-ordekos.sh
+          ! grep -q 'NetworkManager' profile/genapkovl-ordekos.sh
           if grep -RniE 'debian|live-build|apt-get' profile; then
             echo "Unexpected Debian build configuration remains in Alpine profile."
             exit 1
