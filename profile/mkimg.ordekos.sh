@@ -19,8 +19,8 @@ profile_ordekos() {
         dbus dbus-x11 elogind polkit
         networkmanager networkmanager-wifi network-manager-applet wpa_supplicant
         firefox-esr xterm mousepad
-        feh lxappearance
-        adwaita-gtk2-theme adwaita-icon-theme papirus-icon-theme
+        feh
+        adwaita-icon-theme papirus-icon-theme
         font-dejavu font-noto
         gvfs udisks2 dosfstools exfatprogs ntfs-3g
         bash coreutils util-linux e2fsprogs
