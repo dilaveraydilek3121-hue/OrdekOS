@@ -38,7 +38,8 @@ ristretto
 file-roller
 pavucontrol
 alsa-utils
-fehadwaita-icon-theme
+feh
+adwaita-icon-theme
 papirus-icon-theme
 font-dejavu
 font-noto
