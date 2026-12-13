@@ -17,7 +17,7 @@ profile_ordekos() {
         lightdm lightdm-openrc lightdm-gtk-greeter
         xorg-server xf86-input-libinput xf86-video-vesa mesa-dri-gallium
         dbus dbus-x11 elogind polkit
-        networkmanager networkmanager-wifi network-manager-applet wpa_supplicant
+        networkmanager networkmanager-openrc networkmanager-wifi network-manager-applet wpa_supplicant
         firefox-esr xterm mousepad
         feh
         hicolor-icon-theme
