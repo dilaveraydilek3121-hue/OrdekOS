@@ -35,6 +35,7 @@ networkmanager
 networkmanager-wifi
 wpa_supplicant
 font-dejavu
+feh
 EOF
 
 if [ -f "$PROFILE_DIR/profile/ordekos-signing.rsa.pub" ]; then
@@ -45,7 +46,7 @@ if [ -f "$PROFILE_DIR/assets/OrdekOS-wallpaper.svg" ]; then
 fi
 
 cat > "$tmp/etc/skel/.config/openbox/autostart" <<'EOF'
-xsetroot -solid "#18202b" &
+feh --bg-fill /usr/share/backgrounds/OrdekOS/OrdekOS.svg &
 tint2 &
 pcmanfm --desktop &
 EOF
