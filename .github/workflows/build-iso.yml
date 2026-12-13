@@ -21,7 +21,7 @@ jobs:
           test -s assets/OrdekOS.png
           ! grep -qiE 'xfce|xfwm|xfdesktop' profile/mkimg.ordekos.sh profile/genapkovl-ordekos.sh
           grep -q 'lightdm' profile/mkimg.ordekos.sh
-          grep -q 'lxde' profile/mkimg.ordekos.sh
+          grep -q 'openbox' profile/mkimg.ordekos.sh
       - name: Build fresh Alpine-based live ISO
         run: |
           mkdir -p "${GITHUB_WORKSPACE}/out"
@@ -58,7 +58,7 @@ jobs:
       - name: Upload fresh ISO artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OrdekOS-Duckling-0.2-LXDE-x86_64
+          name: OrdekOS-Duckling-0.2-Openbox-x86_64
           path: out/*
           if-no-files-found: error
           retention-days: 14
